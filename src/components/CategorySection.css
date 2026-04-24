@@ -1,0 +1,54 @@
+.category-section {
+  margin-bottom: 56px;
+}
+
+.category-section__header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.category-section__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.category-section__count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ash);
+}
+
+/* ── Responsive grid ───────────────────────────────────────── */
+.category-section__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1128px) {
+  .category-section__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .category-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .category-section {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .category-section__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

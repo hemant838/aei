@@ -1,0 +1,125 @@
+.item-card {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  display: block;
+}
+
+.item-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+/* ── Mobile: horizontal row layout ────────────────────────── */
+@media (max-width: 600px) {
+  .item-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .item-card__img-wrap {
+    flex-shrink: 0;
+    width: 38%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0;
+  }
+
+  .item-card__meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-card__name {
+    white-space: normal;
+    font-size: 15px;
+  }
+}
+
+/* ── Image ─────────────────────────────────────────────────── */
+.item-card__img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cloud);
+  margin-bottom: 12px;
+}
+
+.item-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.item-card:hover .item-card__img {
+  transform: scale(1.04);
+}
+
+/* ── Wishlist heart — desktop: floats over image top-right ─── */
+.item-card__heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.38);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  padding: 0;
+  transition: background 0.15s, transform 0.15s;
+  box-shadow: rgb(255, 255, 255) 0 0 0 2px inset;
+}
+
+.item-card__heart:hover {
+  background: rgba(0, 0, 0, 0.56);
+  transform: scale(1.1);
+}
+
+.item-card__heart:active {
+  transform: scale(0.92);
+}
+
+.item-card__heart svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Metadata ──────────────────────────────────────────────── */
+.item-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-card__category {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ash);
+  line-height: 1.29;
+}
+
+.item-card__spec {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ash);
+  line-height: 1.29;
+}

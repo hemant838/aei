@@ -1,0 +1,231 @@
+/* ── Sticky header ─────────────────────────────────────────── */
+.home__header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ── Top nav row ───────────────────────────────────────────── */
+.home__nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+.home__logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rausch);
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+
+/* ── Search pill ───────────────────────────────────────────── */
+.home__search-pill {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  flex: 1;
+  max-width: 460px;
+  margin: 0 auto;
+  border: 1px solid var(--hairline);
+  border-radius: 32px;
+  background: var(--white);
+  box-shadow: rgba(0, 0, 0, 0.04) 0 2px 6px 0;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.home__search-pill:focus-within {
+  box-shadow: rgba(0, 0, 0, 0.12) 0 2px 12px 0;
+  border-color: var(--charcoal);
+}
+
+.home__search-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  color: var(--ink);
+}
+
+.home__search-icon-wrap svg {
+  width: 16px;
+  height: 16px;
+}
+
+.home__search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+
+.home__search-input::placeholder {
+  color: var(--mute);
+}
+
+.home__search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.home__search-clear {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  background: var(--cloud);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  padding: 0;
+  transition: background 0.15s;
+}
+
+.home__search-clear:hover {
+  background: var(--hairline);
+}
+
+.home__search-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── Category tabs ─────────────────────────────────────────── */
+.home__tabs-track {
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-top: 1px solid #f2f2f2;
+}
+
+.home__tabs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.home__tabs {
+  display: flex;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.home__tab {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 14px 16px;
+  margin-bottom: -1px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ash);
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.home__tab:hover {
+  color: var(--ink);
+}
+
+.home__tab--active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+/* ── Main content ──────────────────────────────────────────── */
+.home__main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  width: 100%;
+}
+
+.home__results-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ash);
+  margin-bottom: 32px;
+}
+
+.home__empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.home__empty p {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ash);
+  margin-bottom: 20px;
+}
+
+.home__empty button {
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.home__empty button:hover {
+  background: var(--charcoal);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .home__nav {
+    padding: 14px 20px;
+    gap: 16px;
+  }
+
+  .home__search-pill {
+    max-width: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .home__nav {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .home__logo {
+    font-size: 18px;
+  }
+
+  .home__search-pill {
+    max-width: none;
+    margin: 0;
+  }
+
+  .home__tabs {
+    padding: 0 16px;
+  }
+
+  .home__main {
+    padding: 24px 16px 60px;
+  }
+}
